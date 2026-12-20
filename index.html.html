@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GENTLEMAN — Мужская парикмахерская</title>
+<meta name="description"
+content="GENTLEMAN — мужская парикмахерская. Стрижки, уход за бородой и стильный образ.">
+    <style>
+        /* Основные настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #202020;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Шапка сайта */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: #171717;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 75px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d6ad60;
+        }
+
+        /* Главный экран */
+        .hero {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            padding: 70px 10%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #111 10%,
+                    rgba(17,17,17,0.65)
+                ),
+                url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .subtitle {
+            color: #d6ad60;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 65px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            font-size: 17px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #d6ad60;
+            color: #111;
+            padding: 17px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: white;
+        }
+
+        /* Адаптация для телефона */
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .hero {
+                padding: 70px 7%;
+            }
+        }
+    
+/* Раздел услуг */
+
+.services-section {
+    padding: 90px 10%;
+    text-align: center;
+    background: #171717;
+}
+
+.section-title {
+    font-size: 38px;
+    color: #d6ad60;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #aaa;
+    margin-bottom: 50px;
+}
+
+/* Расположение карточек */
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Карточка услуги */
+
+.service-card {
+    background: #222;
+    border: 1px solid #444;
+    padding: 40px 25px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: #ffffff;
+}
+
+.service-card h3 {
+    color: #d6ad60;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.service-card p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.price {
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 30px 0;
+}
+
+.service-button {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #d6ad60;
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 750px) {
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ГАЛЕРЕЯ */
+
+.gallery-section {
+    padding: 90px 10%;
+    background: #111;
+    text-align: center;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    background: #222;
+    border: 1px solid #444;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-7px);
+    border-color: #d6ad60;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item h3 {
+    color: #d6ad60;
+    padding: 20px;
+    font-size: 20px;
+}
+
+/* Галерея на телефонах */
+
+@media (max-width: 750px) {
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+}
+.contact-section {
+    padding: 90px 10%;
+    background: #191919;
+    text-align: center;
+}
+
+.booking-form {
+    max-width: 500px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.booking-form input,
+.booking-form select {
+    padding: 16px;
+    background: #252525;
+    border: 1px solid #555;
+    color: white;
+    font-size: 16px;
+}
+
+.booking-form button {
+    padding: 17px;
+    background: #d6ad60;
+    color: #111;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.booking-form button:hover {
+    background: #f0ca7a;
+}.footer {
+    background: #080808;
+    padding: 45px 10%;
+    text-align: center;
+    border-top: 1px solid #d6ad60;
+}
+
+.footer h2 {
+    color: #d6ad60;
+    letter-spacing: 5px;
+    font-size: 28px;
+}
+
+.footer p {
+    color: #aaa;
+    margin: 15px 0;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #d6ad60;
+}
+
+.copyright {
+    font-size: 13px;
+}@media (max-width: 600px) {
+    .services-section,
+    .gallery-section,
+    .contact-section {
+        padding: 55px 5%;
+    }
+
+    .gallery-item img {
+        height: 220px;
+    }
+
+    .booking-form {
+        width: 100%;
+    }
+
+    .footer {
+        padding: 35px 5%;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .footer h2 {
+        font-size: 24px;
+    }
+}.whatsapp-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #d6ad60;
+    color: #111;
+    padding: 15px 22px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.whatsapp-button:hover {
+    transform: scale(1.05);
+}html {
+    scroll-behavior: smooth;
+}img {
+    max-width: 100%;
+}@media (max-width: 600px) {
+    .whatsapp-button {
+        right: 12px;
+        bottom: 12px;
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+}</style>
+
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">GENTLEMAN</div>
+
+        <nav>
+            <a href="#">Главная</a>
+            <a href="#services">Услуги</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="subtitle">
+                    МУЖСКОЙ СТИЛЬ И ХАРАКТЕР
+                </div>
+
+                <h1>
+                    ТВОЙ СТИЛЬ.<br>
+                    ТВОИ ПРАВИЛА.
+                </h1>
+
+                <p class="description">
+                    Добро пожаловать в GENTLEMAN.
+                    Профессиональные мастера, качественный сервис
+                    и внимание к каждой детали.
+                </p>
+
+                <a href="#contact" class="button">
+                    ЗАПИСАТЬСЯ
+                </a>
+
+            </div>
+
+        </section>
+
+
+       
+<section id="services" class="services-section">
+
+    <h2 class="section-title">НАШИ УСЛУГИ</h2>
+
+    <p class="section-description">
+        Выбери услугу и доверь свой стиль профессионалам
+    </p>
+
+    <div class="services-container">
+
+        <div class="service-card">
+            <h3>Мужская стрижка</h3>
+
+            <p>
+                Стильная стрижка с учётом
+                особенностей твоего образа.
+            </p>
+
+            <div class="price">30 €</div>
+
+            <a href="#contact" class="service-button">
+                Выбрать
+            </a>
+        </div>
+
+        <div class="service-card">
+            <h3>Оформление бороды</h3>
+
+            <p>
+                Аккуратная форма и
+                профессиональный уход.
+            </p>
+
+            <div class="price">20 €</div>
+
+            <a href="#contact" class="service-button">
+                Выбрать
+            </a>
+        </div>
+
+        <div class="service-card">
+            <h3>Комплекс</h3>
+
+            <p>
+                Стрижка и оформление бороды
+                в одном посещении.
+            </p>
+
+            <div class="price">45 €</div>
+
+            <a href="#contact" class="service-button">
+                Выбрать
+            </a>
+        </div>
+
+    </div>
+
+<
+<section id="gallery" class="gallery-section">
+
+    <h2 class="section-title">НАША ГАЛЕРЕЯ</h2>
+
+    <p class="section-description">
+        Атмосфера и мастерство GENTLEMAN
+    </p>
+
+    <div class="gallery-container">
+
+        <div class="gallery-item">
+            <img
+                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800"
+                alt="Интерьер барбершопа"
+            >
+            <h3>Наш интерьер</h3>
+        </div>
+
+        <div class="gallery-item">
+            <img
+                src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800"
+                alt="Работа барбера"
+            >
+            <h3>Мастерство</h3>
+        </div>
+
+        <div class="gallery-item">
+            <img
+                src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800"
+                alt="Мужская стрижка"
+            >
+            <h3>Наш стиль</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <section id="contact" style="padding: 70px 10%; text-align: center;">
+            <h2>КОНТАКТЫ</h2>
+            <p style="color: #ccc; margin-top: 20px;">
+                Свяжитесь с нами для записи.
+            </p>
+        </section>
+    </main>
+
+<section id="contact" class="contact-section">
+    <h2 class="section-title">ЗАПИШИТЕСЬ К НАМ</h2>
+    <p class="section-description">
+        Выберите услугу и удобное время
+    </p>
+
+    <form class="booking-form">
+        <input type="text" placeholder="Ваше имя" required>
+
+        <select required>
+            <option value="">Выберите услугу</option>
+            <option>Мужская стрижка</option>
+            <option>Моделирование бороды</option>
+            <option>Комплексный уход</option>
+        </select>
+
+        <input type="date" required>
+        <input type="time" required>
+
+        <button type="submit">ЗАПИСАТЬСЯ</button>
+    </form>
+</section>
+<script>
+const form = document.querySelector(".booking-form");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("Спасибо! Ваша заявка заполнена.");
+    form.reset();
+});
+</script>
+<footer class="footer">
+    <h2>GENTLEMAN</h2>
+
+    <p>Мужской стиль начинается здесь.</p>
+
+    <div class="footer-links">
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contact">Запись</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 GENTLEMAN. Учебный проект.
+    </p>
+</footer>
+</body>
+<a class="whatsapp-button"
+   href="https://wa.me/00000000000"
+   target="_blank">
+    НАПИСАТЬ НАМ
+</a>
+</html>
